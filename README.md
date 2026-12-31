@@ -11,9 +11,17 @@ Full-stack business website with customer inquiries, admin inquiry status manage
 
 Customer inquiries are stored in `data/inquiries.json`; projects are stored in `data/projects.json`. These are local files, not a production-grade database. Back them up. Never commit `.env` or the `data` directory.
 
-## Deployment note
+## Deploy to Netlify
 
-The current server uses local JSON files and requires a persistent Node.js host. It is not configured for serverless hosting such as Netlify, where local files are not durable. Before production deployment, move inquiry and project storage to a persistent managed database, implement session-based administrator authentication, and add monitoring, backups, a privacy notice and email notifications. Configure `ADMIN_PASSWORD` as a host secret, never in source control. HTTPS is required.
+1. Import this GitHub repository from the Netlify dashboard.
+2. The included `netlify.toml` sets `public` as the publish directory and routes `/api/*` to the Netlify Function.
+3. In the Netlify site's environment variables, set `ADMIN_PASSWORD` to a long, unique secret. Never commit it to the repository.
+4. Deploy the site. Netlify Blobs persists inquiries and projects across deploys; local JSON files are only used by `npm start`.
+5. Open `/admin.html` on the deployed site and sign in with the configured administrator password.
+
+To test locally, link this project to your Netlify site and run `npx netlify-cli dev`. The normal `npm start` command runs the local Express server and JSON-file store.
+
+Netlify Blobs is intended here for simple record storage; it is not a substitute for a full database when relational queries, high write concurrency or transactional updates are required. The shared-password admin authentication and in-memory rate limit are basic protections. Add stronger session-based authentication, monitoring, backups, a privacy notice and email notifications before handling sensitive or high-volume production traffic. Use HTTPS.
 
 ## Tech
 
