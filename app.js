@@ -2,6 +2,7 @@ const express = require('express');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const crypto = require('crypto');
+const { sendInquiryNotification } = require('./email');
 
 function asyncRoute(handler) {
   return (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
@@ -60,7 +61,16 @@ function createApp(store, { serveStatic = false } = {}) {
     }
     const record = { id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: 'new', ...item };
     await store.put('inquiries', record);
-    res.status(201).json({ message: 'Inquiry received successfully.' });
+    try {
+      await sendInquiryNotification(record);
+      res.status(201).json({ message: 'Inquiry received successfully.', emailSent: true });
+    } catch (error) {
+      console.error('Inquiry was saved, but its email notification failed:', error instanceof Error ? error.message : error);
+      res.status(201).json({
+        message: 'Your inquiry was saved, but an email notification could not be sent. Please contact RMK Tech directly if this is urgent.',
+        emailSent: false
+      });
+    }
   }));
 
   api.get('/projects', asyncRoute(async (req, res) => {
