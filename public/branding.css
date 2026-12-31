@@ -22,6 +22,16 @@
   border-radius: 50%;
 }
 
+.admin-login {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.admin-login h1,
+.admin-login > p {
+  text-align: center;
+}
+
 @media (max-width: 560px) {
   .about-intro {
     grid-template-columns: 1fr;
