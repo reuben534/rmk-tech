@@ -29,7 +29,7 @@ async function sendInquiryNotification(inquiry) {
 
   await transporter.sendMail({
     from: { name: 'RMK Tech', address: user },
-    to: 'reuben534@gmail.com',
+    to: user,
     replyTo: inquiry.email,
     subject: 'New RMK Tech website inquiry',
     text
