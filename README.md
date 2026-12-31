@@ -16,11 +16,11 @@ Customer inquiries are stored in `data/inquiries.json`; projects are stored in `
 1. Import this GitHub repository from the Netlify dashboard.
 2. The included `netlify.toml` sets `public` as the publish directory and routes `/api/*` to the Netlify Function.
 3. In the Netlify site's environment variables, set `ADMIN_PASSWORD` to a long, unique secret. Never commit it to the repository.
-4. Set `SMTP_USER` to `reuben534@gmail.com` and `SMTP_APP_PASSWORD` to a Google App Password. Enable Google 2-Step Verification to create an App Password; do not use your regular Google password. Add these values in Netlify's environment variables and in `.env` for local email delivery.
+4. Set `SMTP_USER` to the Gmail address that sends and receives inquiry notifications and `SMTP_APP_PASSWORD` to a Google App Password. Enable Google 2-Step Verification to create an App Password; do not use your regular Google password. Add these values in Netlify's environment variables and in `.env` for local email delivery.
 5. Deploy the site. Netlify Blobs persists inquiries and projects across deploys; local JSON files are only used by `npm start`.
 6. Open `/admin.html` on the deployed site and sign in with the configured administrator password.
 
-New inquiries are stored first, then emailed with the name, email address, service, budget and project details to `reuben534@gmail.com`. If email delivery fails or SMTP is not configured, the inquiry remains saved and the form reports that the email notification failed.
+New inquiries are stored first, then emailed with the name, email address, service, budget and project details to the address configured in `SMTP_USER`. If email delivery fails or SMTP is not configured, the inquiry remains saved and the form reports that the email notification failed.
 
 To test locally, link this project to your Netlify site and run `npx netlify-cli dev`. The normal `npm start` command runs the local Express server and JSON-file store.
 
