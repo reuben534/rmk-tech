@@ -1,1 +1,1 @@
-{"name":"rmk-tech","version":"1.0.0","private":true,"scripts":{"start":"node server.js","dev":"node --watch server.js"},"dependencies":{"express":"^4.21.2","helmet":"^8.0.0","express-rate-limit":"^7.5.0","dotenv":"^16.4.7"},"engines":{"node":">=20"}}
+{"name":"rmk-tech","version":"1.0.0","private":true,"scripts":{"start":"node server.js","dev":"node --watch server.js"},"dependencies":{"@netlify/blobs":"^11.1.15","dotenv":"^16.4.7","express":"^4.21.2","express-rate-limit":"^7.5.0","helmet":"^8.0.0","serverless-http":"^4.0.0"},"engines":{"node":">=20"}}
