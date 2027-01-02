@@ -55,7 +55,6 @@ test('publishes agent discovery resources and read-only MCP tools', async t => {
   });
   assert.equal(markdownResponse.status, 200);
   assert.match(markdownResponse.headers.get('content-type'), /text\/markdown/);
-  assert.match(markdownResponse.headers.get('link'), /index\.md.*text\/markdown/);
   assert.match(markdownResponse.headers.get('link'), /llms\.txt/);
   assert.match(markdownResponse.headers.get('vary'), /Accept/);
   assert.match(await markdownResponse.text(), /^# RMK Tech/);
@@ -70,10 +69,6 @@ test('publishes agent discovery resources and read-only MCP tools', async t => {
     headers: { Accept: '*/*' }
   });
   assert.match(wildcardResponse.headers.get('content-type'), /text\/html/);
-
-  const markdownFileResponse = await fetch(`${baseUrl}/index.md`);
-  assert.equal(markdownFileResponse.status, 200);
-  assert.match(markdownFileResponse.headers.get('content-type'), /text\/markdown/);
 
   const [llmsResponse, sitemapResponse, robotsResponse] = await Promise.all([
     fetch(`${baseUrl}/llms.txt`),

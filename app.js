@@ -67,12 +67,8 @@ function createApp(store, { serveStatic = false } = {}) {
       const markdown = await fs.readFile(homepageMarkdownPath, 'utf8');
       res.type('text/markdown').send(markdown);
     };
-    app.get('/index.md', asyncRoute(sendHomepageMarkdown));
     app.get(['/', '/index.html'], asyncRoute(async (req, res, next) => {
-      res.set('Link', [
-        '<https://rmktech.co.za/index.md>; rel="alternate"; type="text/markdown"',
-        '<https://rmktech.co.za/llms.txt>; rel="describedby"; type="text/plain"'
-      ].join(', '));
+      res.set('Link', '<https://rmktech.co.za/llms.txt>; rel="describedby"; type="text/plain"');
       res.vary('Accept');
 
       if (req.accepts('text/html', 'text/markdown') !== 'text/markdown') {
