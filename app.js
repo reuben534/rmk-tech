@@ -2,7 +2,10 @@ const express = require('express');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const crypto = require('crypto');
+const fs = require('fs/promises');
+const path = require('path');
 const { sendInquiryNotification } = require('./email');
+const { handleMcpRequest } = require('./mcp-server');
 
 function asyncRoute(handler) {
   return (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
@@ -21,8 +24,43 @@ function createApp(store, { serveStatic = false } = {}) {
     upgradeInsecureRequests: null
   } } }));
   app.use(express.json({ limit: '15kb' }));
+  const serverCardPath = path.join(__dirname, 'public', '.well-known', 'mcp', 'server-card.json');
+  const setDiscoveryCors = (req, res, next) => {
+    res.set({
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type'
+    });
+    next();
+  };
+  app.options('/.well-known/mcp/server-card.json', setDiscoveryCors, (req, res) => res.sendStatus(204));
+  app.get(['/.well-known/mcp/server-card.json', '/mcp/server-card'], setDiscoveryCors, asyncRoute(async (req, res) => {
+    const serverCard = await fs.readFile(serverCardPath, 'utf8');
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.type('application/json').send(serverCard);
+  }));
+  const setMcpCors = (req, res, next) => {
+    res.set({
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, GET, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-Id',
+      'Access-Control-Expose-Headers': 'Mcp-Session-Id, Mcp-Protocol-Version'
+    });
+    next();
+  };
+  app.options('/mcp', setMcpCors, (req, res) => res.sendStatus(204));
+  app.post('/mcp', setMcpCors, asyncRoute(async (req, res) => handleMcpRequest(store, req, res)));
+  app.get('/mcp', setMcpCors, (req, res) => res.status(405).json({
+    jsonrpc: '2.0',
+    error: { code: -32000, message: 'Method not allowed.' },
+    id: null
+  }));
+  app.delete('/mcp', setMcpCors, (req, res) => res.status(405).json({
+    jsonrpc: '2.0',
+    error: { code: -32000, message: 'Method not allowed.' },
+    id: null
+  }));
   if (serveStatic) {
-    const path = require('path');
     app.use(express.static(path.join(__dirname, 'public')));
   }
 

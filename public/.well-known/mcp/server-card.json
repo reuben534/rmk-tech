@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "rmk-tech-public",
+    "title": "RMK Tech Public Information",
+    "version": "1.0.0"
+  },
+  "description": "Read-only tools for RMK Tech services, published portfolio projects, and public contact information.",
+  "iconUrl": "https://rmktech.co.za/rmk-logo.png",
+  "documentationUrl": "https://rmktech.co.za/about.html",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp"
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "tools": ["dynamic"]
+}

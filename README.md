@@ -11,20 +11,26 @@ Full-stack business website with customer inquiries, admin inquiry status manage
 
 Customer inquiries are stored in `data/inquiries.json`; projects are stored in `data/projects.json`. These are local files, not a production-grade database. Back them up. Never commit `.env` or the `data` directory.
 
-## Deploy to Netlify
+## Deploy to Hostinger
 
-1. Import this GitHub repository from the Netlify dashboard.
-2. The included `netlify.toml` sets `public` as the publish directory and routes `/api/*` to the Netlify Function.
-3. In the Netlify site's environment variables, set `ADMIN_PASSWORD` to a long, unique secret. Never commit it to the repository.
-4. Set `SMTP_USER` to `reuben534@gmail.com` and `SMTP_APP_PASSWORD` to a Google App Password. Enable Google 2-Step Verification to create an App Password; do not use your regular Google password. Add these values in Netlify's environment variables and in `.env` for local email delivery.
-5. Deploy the site. Netlify Blobs persists inquiries and projects across deploys; local JSON files are only used by `npm start`.
-6. Open `/admin.html` on the deployed site and sign in with the configured administrator password.
+This project runs as a Node.js application and requires Node.js 20 or later. In Hostinger hPanel, deploy the repository as a Node.js app, use `npm start` as the start command, and make sure the application serves the `public` directory.
+
+Set these environment variables in the Hostinger app configuration:
+
+- `ADMIN_PASSWORD`: a long, unique administrator password.
+- `SMTP_USER`: `reuben534@gmail.com`.
+- `SMTP_APP_PASSWORD`: a Google App Password. Enable Google 2-Step Verification to create one; do not use your regular Google password.
+- `NODE_ENV`: `production`.
+
+Keep credentials in Hostinger's environment settings, not in the repository or `.env.example`. Restart or redeploy the Node.js app after changing environment variables or site files. The Hostinger app stores inquiries and projects in JSON files under `data`; ensure that directory persists and is backed up.
 
 New inquiries are stored first, then emailed with the name, email address, service, budget and project details to `reuben534@gmail.com`. If email delivery fails or SMTP is not configured, the inquiry remains saved and the form reports that the email notification failed.
 
-To test locally, link this project to your Netlify site and run `npx netlify-cli dev`. The normal `npm start` command runs the local Express server and JSON-file store.
+## MCP endpoint
 
-Netlify Blobs is intended here for simple record storage; it is not a substitute for a full database when relational queries, high write concurrency or transactional updates are required. The shared-password admin authentication and in-memory rate limit are basic protections. Add stronger session-based authentication, monitoring, backups, a privacy notice and email notifications before handling sensitive or high-volume production traffic. Use HTTPS.
+The public, read-only Streamable HTTP MCP endpoint is `/mcp`. It exposes tools to list RMK Tech services, list published portfolio projects, and retrieve public contact information. Its SEP-1649 Server Card is available at `/.well-known/mcp/server-card.json` and `/mcp/server-card`; it advertises the Streamable HTTP endpoint and dynamic tools.
+
+JSON-file storage is intended for simple record keeping; it is not a substitute for a full database when relational queries, high write concurrency or transactional updates are required. The shared-password admin authentication and in-memory rate limit are basic protections. Review the included privacy notice and terms, use HTTPS, and add stronger session-based authentication, monitoring, and backups before handling sensitive or high-volume production traffic.
 
 ## Tech
 

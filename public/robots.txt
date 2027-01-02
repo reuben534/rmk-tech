@@ -2,5 +2,6 @@ Content-Signal: search=yes, ai-train=no
 
 User-agent: *
 Allow: /
+Disallow: /admin.html
 
 Sitemap: https://rmktech.co.za/sitemap.xml
