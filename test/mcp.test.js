@@ -71,6 +71,10 @@ test('publishes agent discovery resources and read-only MCP tools', async t => {
   });
   assert.match(wildcardResponse.headers.get('content-type'), /text\/html/);
 
+  const markdownFileResponse = await fetch(`${baseUrl}/index.md`);
+  assert.equal(markdownFileResponse.status, 200);
+  assert.match(markdownFileResponse.headers.get('content-type'), /text\/markdown/);
+
   const [llmsResponse, sitemapResponse, robotsResponse] = await Promise.all([
     fetch(`${baseUrl}/llms.txt`),
     fetch(`${baseUrl}/sitemap.xml`),

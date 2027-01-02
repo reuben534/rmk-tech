@@ -63,6 +63,11 @@ function createApp(store, { serveStatic = false } = {}) {
   if (serveStatic) {
     const publicPath = path.join(__dirname, 'public');
     const homepageMarkdownPath = path.join(publicPath, 'index.md');
+    const sendHomepageMarkdown = async (req, res) => {
+      const markdown = await fs.readFile(homepageMarkdownPath, 'utf8');
+      res.type('text/markdown').send(markdown);
+    };
+    app.get('/index.md', asyncRoute(sendHomepageMarkdown));
     app.get(['/', '/index.html'], asyncRoute(async (req, res, next) => {
       res.set('Link', [
         '<https://rmktech.co.za/index.md>; rel="alternate"; type="text/markdown"',
@@ -74,8 +79,7 @@ function createApp(store, { serveStatic = false } = {}) {
         return next();
       }
 
-      const markdown = await fs.readFile(homepageMarkdownPath, 'utf8');
-      res.type('text/markdown').send(markdown);
+      await sendHomepageMarkdown(req, res);
     }));
     app.use(express.static(publicPath));
   }
