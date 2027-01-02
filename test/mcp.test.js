@@ -79,7 +79,13 @@ test('publishes agent discovery resources and read-only MCP tools', async t => {
   assert.match(llmsResponse.headers.get('content-type'), /text\/plain/);
   assert.match(await llmsResponse.text(), /https:\/\/rmktech\.co\.za\/about\.html/);
   assert.equal(sitemapResponse.status, 200);
-  assert.match(await sitemapResponse.text(), /<loc>https:\/\/rmktech\.co\.za\/terms\.html<\/loc>/);
+  const sitemap = await sitemapResponse.text();
+  assert.match(sitemap, /<loc>https:\/\/rmktech\.co\.za\/terms\.html<\/loc>/);
+  const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+  assert.ok(sitemapEntries.length > 0);
+  for (const [, entry] of sitemapEntries) {
+    assert.match(entry, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  }
   assert.equal(robotsResponse.status, 200);
   assert.match(await robotsResponse.text(), /Sitemap: https:\/\/rmktech\.co\.za\/sitemap\.xml/);
 
