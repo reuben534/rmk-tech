@@ -9,7 +9,7 @@ Full-stack business website with customer inquiries, admin inquiry status manage
 3. Run `npm start`.
 4. Open `http://localhost:3000` for the website and `http://localhost:3000/admin.html` for the admin dashboard.
 
-Customer inquiries are stored in `data/inquiries.json`; projects are stored in `data/projects.json`. These are local files, not a production-grade database. Back them up. Never commit `.env` or the `data` directory.
+Local development uses JSON files in `data/` by default. Never commit `.env` or the `data` directory.
 
 ## Deploy to Hostinger
 
@@ -21,8 +21,11 @@ Set these environment variables in the Hostinger app configuration:
 - `SMTP_USER`: `reuben534@gmail.com`.
 - `SMTP_APP_PASSWORD`: a Google App Password. Enable Google 2-Step Verification to create one; do not use your regular Google password.
 - `NODE_ENV`: `production`.
+- `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`: the Hostinger MySQL connection details.
+- `DB_PORT`: the MySQL port, usually `3306`.
+- `STORAGE_BACKEND`: set to `mysql` only after importing existing JSON records.
 
-Keep credentials in Hostinger's environment settings, not in the repository or `.env.example`. Restart or redeploy the Node.js app after changing environment variables or site files. The Hostinger app stores inquiries and projects in JSON files under `data`; ensure that directory persists and is backed up.
+Keep credentials in Hostinger's environment settings, not in the repository or `.env.example`. The app creates its MySQL tables on startup. Back up the current `data/` files, then run `npm run migrate:json-to-mysql` from the Hostinger app environment where those files are available. The migration refuses to import into non-empty MySQL tables and leaves the JSON files untouched. After a successful import, set `STORAGE_BACKEND=mysql` and restart the Node.js app. Until then, the app continues using JSON-file storage.
 
 New inquiries are stored first, then emailed with the name, email address, service, budget and project details to `reuben534@gmail.com`. If email delivery fails or SMTP is not configured, the inquiry remains saved and the form reports that the email notification failed.
 
@@ -32,7 +35,7 @@ The public, read-only Streamable HTTP MCP endpoint is `/mcp`. It exposes tools t
 
 The homepage advertises `/llms.txt` with a `Link` header. Requests that explicitly prefer `text/markdown` receive a Markdown representation from `public/index.md`; `/llms.txt` summarizes the public site and links to its key pages.
 
-JSON-file storage is intended for simple record keeping; it is not a substitute for a full database when relational queries, high write concurrency or transactional updates are required. The shared-password admin authentication and in-memory rate limit are basic protections. Review the included privacy notice and terms, use HTTPS, and add stronger session-based authentication, monitoring, and backups before handling sensitive or high-volume production traffic.
+The shared-password admin authentication and in-memory rate limit are basic protections. Review the included privacy notice and terms, use HTTPS, and add stronger session-based authentication, monitoring, and backups before handling sensitive or high-volume production traffic.
 
 ## Tech
 
