@@ -1,0 +1,35 @@
+# RMK Tech
+
+> RMK Tech provides website and full-stack application development, data cleaning and ETL, Power BI dashboards, and Azure deployment in South Africa.
+
+RMK Tech is led by Reuben Mokonyane Kgobe and is based in Moloto, South Africa.
+
+## Key pages
+
+- [Home](https://rmktech.co.za/)
+- [About RMK Tech](https://rmktech.co.za/about.html)
+- [Contact](https://rmktech.co.za/contact.html)
+- [Privacy notice](https://rmktech.co.za/privacy.html)
+- [Website terms](https://rmktech.co.za/terms.html)
+
+## Services
+
+- [Website development](https://rmktech.co.za/#services)
+- Full-stack applications, APIs, and database-backed systems
+- Data cleaning and ETL
+- Power BI dashboards and reporting
+- SQL and database services
+- Microsoft Azure deployment
+
+## Contact
+
+- Phone: [+27 61 489 3124](tel:+27614893124)
+- WhatsApp: [Chat with Reuben](https://wa.me/27614893124)
+- Email: [reuben534@gmail.com](mailto:reuben534@gmail.com)
+- Location: Moloto, South Africa
+
+## Machine-readable resources
+
+- [Sitemap](https://rmktech.co.za/sitemap.xml)
+- [MCP Server Card](https://rmktech.co.za/.well-known/mcp/server-card.json)
+- [Read-only MCP endpoint](https://rmktech.co.za/mcp)

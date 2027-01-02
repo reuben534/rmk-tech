@@ -30,6 +30,8 @@ New inquiries are stored first, then emailed with the name, email address, servi
 
 The public, read-only Streamable HTTP MCP endpoint is `/mcp`. It exposes tools to list RMK Tech services, list published portfolio projects, and retrieve public contact information. Its SEP-1649 Server Card is available at `/.well-known/mcp/server-card.json` and `/mcp/server-card`; it advertises the Streamable HTTP endpoint and dynamic tools.
 
+The homepage advertises its agent resources with `Link` headers. Requests that explicitly prefer `text/markdown` receive `/index.md`; `/llms.txt` summarizes the public site and links to its key pages.
+
 JSON-file storage is intended for simple record keeping; it is not a substitute for a full database when relational queries, high write concurrency or transactional updates are required. The shared-password admin authentication and in-memory rate limit are basic protections. Review the included privacy notice and terms, use HTTPS, and add stronger session-based authentication, monitoring, and backups before handling sensitive or high-volume production traffic.
 
 ## Tech
